@@ -1,0 +1,980 @@
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Off the Shelf — E-Learning Repository (PLM CN Style)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+   :root {
+    --gold: #F2C94C;
+    --maroon: #8A0808;
+    --green: #14532D;
+    --bg: #fbfbfb;
+    --card: #ffffff;
+    --muted: #59606a;
+    --maxw: 1200px;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: #0f1724;
+    line-height: 1.6;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    background: linear-gradient(90deg, var(--green) 40%, #F2C94C 100%);
+    color: white;
+    padding: 18px 24px;
+    box-shadow: 0 5px 18px rgba(10, 10, 10, 0.15);
+  }
+  .site-header .inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .brand img {
+    height: 56px;
+    width: 56px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 6px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--gold);
+  }
+  .brand p {
+    margin: 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  nav {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  nav a:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+ :root {
+    --gold: #F2C94C;
+    --maroon: #8A0808;
+    --green: #14532D;
+    --bg: #fbfbfb;
+    --card: #ffffff;
+    --muted: #59606a;
+    --maxw: 1200px;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: #0f1724;
+    line-height: 1.6;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    background: linear-gradient(90deg, var(--green) 40%, #F2C94C 100%);
+    color: white;
+    padding: 18px 24px;
+    box-shadow: 0 5px 18px rgba(10, 10, 10, 0.15);
+  }
+  .site-header .inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .brand img {
+    height: 56px;
+    width: 56px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 6px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--gold);
+  }
+  .brand p {
+    margin: 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  nav {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  nav a:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* ===== Hero ===== */
+  .hero{max-width:var(--maxw); margin:18px auto; padding:18px; display:flex; gap:18px; align-items:center;}
+  .hero .banner{
+    flex:1; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+    border-radius:12px; padding:18px; display:flex; gap:14px; align-items:center; box-shadow:0 6px 18px rgba(0,0,0,0.05);
+  }
+  .banner img{width:170px; height:170px; object-fit:cover; border-radius:8px; flex-shrink:0; border:2px solid rgba(255,255,255,0.06)}
+  .banner .text h2{margin:0; color:var(--green); font-size:20px}
+  .banner .text p{margin:6px 0 0; color:var(--muted); font-size:14px}
+
+  /* ===== Layout ===== */
+  main{max-width:var(--maxw); margin:12px auto 80px; display:grid; grid-template-columns: 360px 1fr; gap:18px; padding:0 12px;}
+  @media (max-width:920px){ main{grid-template-columns:1fr; padding:0 12px} .hero{flex-direction:column} .brand h1{font-size:18px} }
+
+  /* ===== Left card (upload) ===== */
+  .card{background:var(--card); border-radius:12px; padding:16px; box-shadow:0 6px 20px rgba(10,10,10,0.04); border-top:6px solid var(--green); Position: relative;}
+  .card h3{margin:0 0 8px 0; color:var(--green)}
+  label{display:block; font-size:13px; color:var(--muted); margin:10px 0 6px}
+  input[type="text"], input[type="file"], select, textarea{
+    width:100%; padding:10px 12px; border-radius:10px; border:1px solid #e6e6e6; font-size:14px; background: #fff;
+  }
+
+  /* Expand styles */
+  .expand-btn{position:absolute; top:12px; right:12px; background:var(--gold); color:var(--green); border:none; border-radius: 8px; padding:4px 8px; font-weight:700; cursor:pointer;}
+  .card.expanded{
+    position:fixed; top:20px; left:50%; transform:translateX(-50%);
+    width:90%; height:90%; z-index:3000; overflow:auto; padding:20px;
+    box-shadow:0 12px 40px rgba(0,0,0,0.25); background:var(--card);
+  }
+  .card.expanded .expand-btn{background:#ff6b6b; color:white;}
+
+  label{display:block; font-size:13px; color:var(--muted); margin:10px 0 6px}
+  input[type="text"], input[type="file"], select, textarea{
+    width:100%; padding:10px 12px; border-radius:10px; border:1px solid #e6e6e6; font-size:14px; background: #fff;
+  }
+
+  textarea{min-height:88px; resize:vertical}
+
+  .row{display:flex; gap:8px}
+  .row .col{flex:1}
+
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 12px; border-radius:10px; border:0; cursor:pointer; font-weight:700}
+  .btn-primary{background:var(--gold); color:var(--green); box-shadow: 0 6px 12px rgba(242,201,76,0.12)}
+  .btn-secondary{background:var(--green); color:white}
+  .btn-danger{background:#ff6b6b; color:white}
+
+  .muted{color:var(--muted); font-size:13px}
+
+  .progress-wrap{margin-top:8px}
+  .progress-track{height:8px; background:#f1f1f1; border-radius:999px; overflow:hidden}
+  .progress-bar{height:100%; width:0; background:linear-gradient(90deg,var(--green),var(--green)); transition:width 250ms ease}
+
+/* Hide preview initially */
+#preview {
+  display: none;
+}
+
+/* Show preview when repoCard is expanded */
+#repoCard.expanded #preview {
+  display: block;
+}
+
+  /* ===== Right (list & preview) ===== */
+  .controls{display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap}
+  .controls input[type="search"]{flex:1; padding:10px 12px; border-radius:10px; border:1px solid #e6e6e6}
+  .filters select{padding:10px 12px; border-radius:10px; border:1px solid #e6e6e6}
+  .file-list{display:flex; flex-direction:column; gap:10px}
+  .file-card{display:flex; gap:12px; align-items:flex-start; padding:12px; border-radius:10px; background:linear-gradient(180deg,#ffffff,#fbfbfb); border:1px solid #eee}
+  .file-thumb{width:76px; height:64px; background:#fafafa; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--muted); flex-shrink:0; border:1px solid #f0f0f0}
+  .file-info{flex:1}
+  .file-info h4{margin:0; color:var(--green); font-size:15px}
+  .meta{font-size:13px; color:var(--muted); margin-top:6px}
+  .file-actions{display:flex; gap:8px; align-items:center}
+  .pill{padding:6px 10px; border-radius:999px; background:#fff; border:1px solid #efefef; font-weight:700; color:var(--green); font-size:13px}
+  .small{font-size:12px}
+
+ /* ===== FOOTER ===== */
+  .site-footer {
+    background: var(--green);
+    margin: 0;
+    padding: 18px 24px;
+    box-shadow: 0 6px 20px rgba(10, 10, 10, 0.04);
+    border-top: 6px solid var(--gold);
+    color: white;
+  }
+  .site-footer .inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .site-footer .brandline {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .site-footer img {
+    height: 40px;
+    width: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+
+  /* modal */
+  .modal{position:fixed; inset:0; display:none; background:rgba(2,6,23,0.6); align-items:center; justify-content:center; z-index:2000}
+  .modal .panel{background:white; width:min(920px,96%); border-radius:12px; padding:18px; box-shadow:0 18px 50px rgba(2,6,23,0.6)}
+  .modal .panel h3{margin-top:0; color:var(--green)}
+
+  /* small screens */
+  @media (max-width:640px){
+    .brand p{display:none}
+    .hero{padding:12px}
+    .file-thumb{width:56px;height:46px;font-size:22px}
+  }
+
+ /* ===== LOADER ===== */
+  #loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("plm-campus.jpg") no-repeat center center/cover;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+  #loader::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 83, 45, 0.40); 
+    z-index: -1;
+  }
+  .loader-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .loader-container img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+  .ring {
+    position: absolute;
+    border: 1.5px solid green;
+    border-radius: 50%;
+    border-top-color: transparent;
+    border-left-color: transparent;
+    animation: spin 0s linear infinite;
+  }
+  .ring:nth-child(2) {
+    width: 115px;
+    height: 115px;
+    border-color: gold;
+    border-top-color: transparent;
+    border-left-color: transparent;
+    animation-duration: 2s;
+  }
+  .ring:nth-child(3) {
+    width: 100px;
+    height: 100px;
+    animation-duration: 3s;
+  }
+  .ring:nth-child(4) {
+      width: 130px;
+      height: 130px;
+      animation-duration: 4s;
+    }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+  <div class="inner">
+    <div class="brand">
+      <img src="cnlogo.png" alt="PLM CN Logo" />
+      <div>
+        <h1>Off the Shelf — About</h1>
+        <p>Pamantasan ng Lungsod ng Maynila, College of Nursing</p>
+      </div>
+    </div>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <a href="home.html" aria-current="page">Home</a>
+        <a href="preview.html">Repository</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-hidden="false">
+    <div class="banner" role="region" aria-label="project banner">
+      <img src="logo-1.png" alt="Banner placeholder">
+      <div class="text">
+        <h2>Off the Shelf</h2>
+        <p class="muted">A curated e-learning repository of fundamental nursing concepts — lecture notes, return demos, videos, and nursing care plans, organized for PLM nursing students.</p>
+        <div style="height:8px"></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary" onclick="document.getElementById('file').focus()">Upload Resource</button>
+          <button class="btn btn-secondary" onclick="openConsentModal()">Consent Form</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main role="main" aria-label="main content">
+    <!-- LEFT: Upload & Settings -->
+    <aside class="card" id="uploadCard" aria-labelledby="upload-title">
+      <h3>Upload New Resource</h3>
+      <button class="expand-btn" onclick="toggleExpand('uploadCard')">◻</button>
+      <div class="muted small">Fields marked required must be filled. Maximum file size: 100 MB.</div>
+
+      <form id="uploadForm" onsubmit="return handleUpload(event)" novalidate="">
+        <label for="title">Title <span class="small muted">required</span></label>
+        <input id="title" name="title" type="text" required="" aria-required="true">
+
+        <div class="row">
+          <div class="col">
+            <label for="course">Course <span class="small muted">required</span></label>
+            <select id="course" required="" aria-required="true">
+              <option value="">Select course</option>
+              <option>Health Assessment</option>
+              <option>Anatomy and Physiology</option>
+              <option>Basic Concepts in Nursing</option>
+              <option>Theoretical Foundations in Nursing</option>
+            </select>
+          </div>
+          <div class="col">
+            <label for="year">Year <span class="small muted">required</span></label>
+            <select id="year" required="" aria-required="true">
+              <option value="">Year</option><option>1</option><option>2</option><option>3</option><option>4</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="type">Type <span class="small muted">required</span></label>
+        <select id="type" required="">
+          <option value="">Select type</option>
+          <option>Lecture Notes</option>
+          <option>Return Demonstration</option>
+          <option>Video</option>
+          <option>Nursing Care Plan (NCP)</option>
+          <option>Other</option>
+        </select>
+
+        <label for="tags">Tags (comma-separated)</label>
+        <input id="tags" placeholder="vital signs, airway">
+
+        <label for="desc">Description</label>
+        <textarea id="desc" placeholder="Short learning objectives or notes..."></textarea>
+
+        <label><input type="checkbox" id="consentChk"> I confirm consent/permission for this file.</label>
+
+        <label for="file">Choose file <span class="small muted">(Max 100 MB)</span></label>
+        <input id="file" type="file" accept="*/*" aria-describedby="fileHelp">
+
+        <div id="fileHelp" class="muted small">Supported previews: images, text, PDF, common video types.</div>
+
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button type="submit" class="btn btn-primary">Upload</button>
+          <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear</button>
+          <button type="button" class="btn btn-danger" id="clearRepoBtn" style="display:none" onclick="clearRepository()" title="Admin only">Clear Repository</button>
+        </div>
+
+        <div style="height:10px"></div>
+        <div class="muted small">Admin passcode is set on first use and saved locally (client-side).</div>
+      </form>
+    </aside>
+
+    <!-- RIGHT: Repository list & preview -->
+    <section class="card" id="repoCard" aria-labelledby="repo-title">
+    <button class="expand-btn" onclick="toggleExpand('repoCard')">◻</button>
+      <h3>Repository</h3>
+
+     <div class="controls" role="region" aria-label="controls">
+        <input type="search" id="search" placeholder="Search title, description, tags..." aria-label="search resources">
+        <div class="filters" style="margin-left:auto;">
+          <select id="filterCourse"><option value="">All</option></select>
+          <select id="filterYear"><option value="">All</option></select>
+          <select id="filterTag"><option value="">All Tags</option></select>
+          <button class="pill" onclick="exportBackup()">Export</button>
+          <input type="file" id="importFile" accept=".json" style="display:none">
+          <button class="pill" onclick="document.getElementById('importFile').click()">Import</button>
+          <button class="pill" onclick="adminLogin()">Admin</button>
+        </div>
+      </div>
+
+      <div id="listWrap">
+        <div id="fileList" class="file-list" aria-live="polite" aria-label="file list"><div class="muted small">No resources found.</div></div>
+      </div>
+
+      <div style="height:14px"></div>
+      <div id="preview" class="card" style="border-top:4px solid var(--green)"><h4 style="margin:6px 0 10px 0; color:var(--green)">Preview</h4>
+        <div id="previewArea" class="muted small">Select a resource to preview here.</div>
+      </div>
+    </section>
+  </main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="brandline">
+      <img src="cnlogo.png" alt="PLM CN Logo" />
+      <div>
+        <div style="font-weight:700; color:var(--gold)">Pamantasan ng Lungsod ng Maynila</div>
+        <div class="muted small">College of Nursing — Off the Shelf Project</div>
+      </div>
+    </div>
+    <div class="muted small">Prototype version — created by PLM Nursing Developers</div>
+  </div>
+</footer>
+
+  <!-- CONSENT / ADMIN MODALS -->
+  <div id="consentModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <div class="panel">
+      <h3 id="consentTitle">Consent Form (Editable)</h3>
+      <textarea id="consentText" style="width:100%;min-height:220px;border-radius:8px;border:1px solid #eee;padding:10px;">I hereby consent to participate in the study entitled "Off the Shelf: Development of an E-learning Repository of Fundamental Nursing Concepts as a Supplementary Platform for PLM Nursing Students." I understand the purpose, benefits, and my right to withdraw at any time. I consent to the storage and use of my academic materials for educational and research purposes, with confidentiality maintained in accordance with the Data Privacy Act of 2012.
+      </textarea>
+      <div style="display:flex; gap:8px; margin-top:12px; justify-content:flex-end">
+        <button class="btn btn-secondary" onclick="printConsent()">Print</button>
+        <button class="btn btn-primary" onclick="closeConsentModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="panel" style="max-width:420px">
+      <h3 id="adminTitle">Admin Login</h3>
+      <div class="muted small">Set a passcode on first run (stored locally). Use it to mark reviewed or clear repository.</div>
+      <div style="height:10px"></div>
+      <input id="adminInput" placeholder="Enter admin passcode" aria-label="admin passcode">
+      <div style="display:flex; gap:8px; margin-top:12px; justify-content:flex-end">
+        <button class="btn btn-primary" onclick="adminSubmit()">Login</button>
+        <button class="btn btn-secondary" onclick="closeAdminModal()">Cancel</button>
+      </div>
+      <div id="adminMsg" class="muted small" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-container">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <img src="cnlogo.png" alt="Loading" />
+  </div>
+</div>
+
+<script>
+/* =========================
+   Repository application JS
+   - IndexedDB storage
+   - Admin passcode on first run
+   - 100 MB size limit
+   - Upload (FileReader dataURL), tags, filters, preview, download
+   - Export / Import JSON backup (includes base64 dataURL strings)
+   - Clear repository (admin only)
+   - Consent modal, admin modal
+   ========================= */
+
+const DB_NAME = 'plm_erepo_v1';
+const STORE = 'resources';
+const MAX_SIZE = 100 * 1024 * 1024; // 100 MB
+let db;
+let adminPass = localStorage.getItem('plm_admin_pass') || null;
+let adminMode = false;
+
+const $ = id => document.getElementById(id);
+
+// Open / create DB
+function openDB(){
+  return new Promise((res, rej)=>{
+    const r = indexedDB.open(DB_NAME, 1);
+    r.onupgradeneeded = e => {
+      const idb = e.target.result;
+      if(!idb.objectStoreNames.contains(STORE)){
+        const os = idb.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
+        os.createIndex('title', 'title', { unique:false });
+        os.createIndex('course', 'course', { unique:false });
+        os.createIndex('tags', 'tags', { unique:false, multiEntry:true });
+      }
+    };
+    r.onsuccess = e => { db = e.target.result; res(db); };
+    r.onerror = e => rej(e.target.error);
+  });
+}
+
+/* initialize */
+(async function init(){
+  await openDB();
+  // if no admin pass set, ask now (non-blocking)
+  if(!adminPass){
+    // set pass via prompt so user chooses; but keep unobtrusive
+    const p = prompt('Set an admin passcode for the repository (save this locally). Leave blank to set later.');
+    if(p){ localStorage.setItem('plm_admin_pass', p); adminPass = p; }
+  }
+  wireEvents();
+  await refreshUI();
+})();
+
+/* UI wiring */
+function wireEvents(){
+  $('uploadForm').addEventListener('submit', handleUpload);
+  $('search').addEventListener('input', refreshUI);
+  $('filterCourse').addEventListener('change', refreshUI);
+  $('filterYear').addEventListener('change', refreshUI);
+  $('filterTag').addEventListener('change', refreshUI);
+  $('importFile').addEventListener('change', handleImport);
+}
+
+/* Upload */
+async function handleUpload(evt){
+  evt && evt.preventDefault();
+  const fileEl = $('file');
+  const file = fileEl.files[0];
+  if(!file){ alert('Choose a file to upload'); return false; }
+  if(file.size > MAX_SIZE){ if(!confirm('File is larger than 100MB. Continue?')) return false; }
+
+  const title = $('title').value.trim();
+  const course = $('course').value;
+  const year = $('year').value;
+  const type = $('type').value;
+  const tags = $('tags').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const desc = $('desc').value.trim();
+  const consentChk = $('consentChk').checked;
+
+  if(!title || !course || !year || !type){ alert('Please fill required fields (title, course, year, type)'); return false; }
+  if(!consentChk && !confirm('Consent checkbox is unchecked. Proceed?')) return false;
+
+  // Read file as data URL (safe for storing in IndexedDB for prototype)
+  const reader = new FileReader();
+  reader.onprogress = e => {
+    if(e.lengthComputable){
+      const pct = Math.round(e.loaded / e.total * 100);
+      $('progressBar').style.width = pct + '%';
+    }
+  };
+  reader.onload = async () => {
+    const dataUrl = reader.result;
+    const rec = {
+      title, course, year, type, tags, desc,
+      filename: file.name, mime: file.type || 'application/octet-stream',
+      size: file.size, data: dataUrl, uploadedAt: (new Date()).toISOString(),
+      reviewed: false
+    };
+    try{
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).add(rec);
+      tx.oncomplete = () => {
+        clearForm();
+        refreshUI();
+        $('progressBar').style.width = '0%';
+        alert('File uploaded (pending review).');
+      };
+    }catch(err){
+      console.error(err);
+      alert('Upload failed: ' + err);
+    }
+  };
+  reader.onerror = e => { alert('File read error'); };
+  reader.readAsDataURL(file);
+  return false;
+}
+
+/* Clear form */
+function clearForm(){
+  $('uploadForm').reset();
+  $('progressBar').style.width = '0%';
+}
+
+/* List & filters */
+async function getAll(){
+  return new Promise((res,rej)=>{
+    const tx = db.transaction(STORE,'readonly');
+    const os = tx.objectStore(STORE);
+    const req = os.getAll();
+    req.onsuccess = ()=> res(req.result);
+    req.onerror = e=> rej(e.target.error);
+  });
+}
+
+async function refreshUI(){
+  const items = await getAll();
+  populateFilters(items);
+  renderList(items);
+}
+
+/* Populate filters with available courses/years/tags */
+function populateFilters(items){
+  const courseSet = new Set(['']);
+  const yearSet = new Set(['']);
+  const tagSet = new Set(['']);
+  items.forEach(i => { if(i.course) courseSet.add(i.course); if(i.year) yearSet.add(i.year); if(Array.isArray(i.tags)) i.tags.forEach(t => tagSet.add(t)); });
+
+  const fill = (elId, set) => {
+    const sel = $(elId);
+    const cur = sel.value;
+    sel.innerHTML = '';
+    for(const v of set){
+      const opt = document.createElement('option'); opt.value = v; opt.textContent = v? v : (elId==='filterTag' ? 'All Tags' : 'All');
+      sel.appendChild(opt);
+    }
+    if([...set].includes(cur)) sel.value = cur;
+  };
+
+  fill('filterCourse', courseSet);
+  fill('filterYear', yearSet);
+  fill('filterTag', tagSet);
+}
+
+/* Rendering list based on filters/search */
+function matchesFilter(item){
+  const q = $('search').value.trim().toLowerCase();
+  const fc = $('filterCourse').value;
+  const fy = $('filterYear').value;
+  const ft = $('filterTag').value;
+  if(fc && item.course !== fc) return false;
+  if(fy && String(item.year) !== String(fy)) return false;
+  if(ft && (!item.tags || !item.tags.includes(ft))) return false;
+  if(q){
+    const hay = [item.title, item.desc, item.filename, item.course, (item.tags||[]).join(' ')].join(' ').toLowerCase();
+    if(!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function fileIconForMime(mime, filename){
+  if(!mime) mime = '';
+  mime = mime.toLowerCase();
+  if(mime.includes('pdf') || filename.endsWith('.pdf')) return '📄';
+  if(mime.startsWith('image/') || filename.match(/\.(png|jpe?g|gif|bmp|webp)$/i)) return '🖼️';
+  if(mime.startsWith('video/') || filename.match(/\.(mp4|webm|ogg|mov)$/i)) return '🎥';
+  if(filename.match(/\.(docx?|rtf|odt)$/i)) return '📝';
+  if(filename.match(/\.(xlsx?|csv)$/i)) return '📊';
+  return '📁';
+}
+
+function humanSize(bytes){
+  if(!bytes) return '';
+  if(bytes < 1024) return bytes + ' B';
+  if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/(1024*1024)).toFixed(2) + ' MB';
+}
+
+function renderList(items){
+  const container = $('fileList');
+  container.innerHTML = '';
+  // sort by date desc
+  items.sort((a,b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
+  const filtered = items.filter(matchesFilter);
+  if(filtered.length === 0){
+    container.innerHTML = `<div class="muted small">No resources found.</div>`;
+    $('previewArea').innerHTML = 'Select a resource to preview here.';
+    return;
+  }
+  for(const it of filtered){
+    const el = document.createElement('div'); el.className = 'file-card';
+    const thumb = document.createElement('div'); thumb.className='file-thumb'; thumb.textContent = fileIconForMime(it.mime, it.filename);
+    const info = document.createElement('div'); info.className='file-info';
+    const title = document.createElement('h4'); title.textContent = it.title;
+    const meta = document.createElement('div'); meta.className='meta small muted';
+    meta.innerHTML = `${it.filename} • ${humanSize(it.size)} • ${it.course} • Year ${it.year} • ${it.type} <br> Uploaded: ${new Date(it.uploadedAt).toLocaleString()} ${it.reviewed? '<span style="color:green; font-weight:700"> • Reviewed</span>':''}`;
+    const tagLine = document.createElement('div'); tagLine.style.marginTop='8px';
+    if(it.tags && it.tags.length) it.tags.forEach(t => { const s = document.createElement('span'); s.className='tag'; s.textContent = t; tagLine.appendChild(s); });
+
+    const actions = document.createElement('div'); actions.className='file-actions';
+    const btnView = document.createElement('button'); btnView.className='pill'; btnView.textContent='View'; btnView.onclick = ()=> previewResource(it.id);
+    const btnDL = document.createElement('button'); btnDL.className='pill'; btnDL.textContent='Download'; btnDL.onclick = ()=> downloadResource(it.id);
+    actions.appendChild(btnView); actions.appendChild(btnDL);
+
+    // admin action placeholders if admin
+    if(adminMode){
+      const btnReview = document.createElement('button'); btnReview.className='pill'; btnReview.textContent = it.reviewed? 'Unmark' : 'Mark Reviewed';
+      btnReview.onclick = ()=> toggleReview(it.id, it.reviewed);
+      const btnDelete = document.createElement('button'); btnDelete.className='pill'; btnDelete.textContent='Delete'; btnDelete.onclick = ()=> deleteResource(it.id);
+      actions.appendChild(btnReview); actions.appendChild(btnDelete);
+    }
+
+    info.appendChild(title); info.appendChild(meta); info.appendChild(tagLine);
+    el.appendChild(thumb); el.appendChild(info); el.appendChild(actions);
+    container.appendChild(el);
+  }
+}
+
+/* Preview single resource */
+async function previewResource(id){
+  const rec = await getById(id);
+  if(!rec){ $('previewArea').innerText = 'Resource not found.'; return; }
+
+  const preview = $('previewArea');
+  preview.innerHTML = '';
+  const head = document.createElement('div'); head.style.marginBottom='8px';
+  head.innerHTML = `<strong style="color:var(--green)">${rec.title}</strong> — <span class="muted small">${rec.filename} • ${humanSize(rec.size)}</span>`;
+  preview.appendChild(head);
+
+  // determine preview type
+  const lower = (rec.filename || '').toLowerCase();
+  if(rec.mime && rec.mime.startsWith('image/') || lower.match(/\.(png|jpe?g|gif|webp)$/i)){
+    const img = document.createElement('img'); img.src = rec.data; img.alt = rec.title; img.style.maxWidth='100%'; img.style.borderRadius='8px'; preview.appendChild(img);
+  } else if(rec.mime && rec.mime === 'application/pdf' || lower.endsWith('.pdf')){
+    const iframe = document.createElement('iframe'); iframe.src = rec.data; iframe.style.width='100%'; iframe.style.height='460px'; iframe.style.border='0'; preview.appendChild(iframe);
+  } else if(rec.mime && rec.mime.startsWith('video/') || lower.match(/\.(mp4|webm|ogg|mov)$/i)){
+    const video = document.createElement('video'); video.controls=true; video.src = rec.data; video.style.width='100%'; preview.appendChild(video);
+  } else if(rec.mime && rec.mime.startsWith('text/') || lower.match(/\.(txt|md|csv)$/i)){
+    // fetch text by decoding data URL
+    const txt = await dataUrlToText(rec.data);
+    const pre = document.createElement('pre'); pre.style.whiteSpace='pre-wrap'; pre.style.maxHeight='420px'; pre.style.overflow='auto'; pre.textContent = txt;
+    preview.appendChild(pre);
+  } else {
+    preview.innerHTML += `<div class="muted small">Preview not available. Use Download to open the file.</div>`;
+  }
+
+  // action buttons
+  const btns = document.createElement('div'); btns.style.marginTop='10px'; btns.style.display='flex'; btns.style.gap='8px';
+  const dl = document.createElement('button'); dl.className='btn btn-primary'; dl.textContent='Download'; dl.onclick = ()=> downloadResource(rec.id);
+  btns.appendChild(dl);
+  if(adminMode){
+    const r = document.createElement('button'); r.className='btn btn-secondary'; r.textContent = rec.reviewed? 'Unmark Reviewed' : 'Mark Reviewed'; r.onclick = ()=> toggleReview(rec.id, rec.reviewed);
+    const d = document.createElement('button'); d.className='btn btn-danger'; d.textContent='Delete'; d.onclick = ()=> { if(confirm('Delete resource?')) deleteResource(rec.id); };
+    btns.appendChild(r); btns.appendChild(d);
+  }
+  preview.appendChild(btns);
+}
+
+/* Helpers: get by id */
+function getById(id){
+  return new Promise((res,rej)=>{
+    const tx = db.transaction(STORE,'readonly'); const os = tx.objectStore(STORE);
+    const req = os.get(id);
+    req.onsuccess = ()=> res(req.result);
+    req.onerror = e=> rej(e.target.error);
+  });
+}
+
+/* Download */
+async function downloadResource(id){
+  const rec = await getById(id);
+  if(!rec) return alert('Not found');
+  const a = document.createElement('a'); a.href = rec.data; a.download = rec.filename || 'resource';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* Toggle review */
+async function toggleReview(id, current){
+  const tx = db.transaction(STORE,'readwrite'); const os = tx.objectStore(STORE);
+  const rec = await getById(id);
+  rec.reviewed = !current;
+  os.put(rec);
+  tx.oncomplete = refreshUI;
+}
+
+/* Delete */
+function deleteResource(id){
+  const tx = db.transaction(STORE,'readwrite');
+  tx.objectStore(STORE).delete(id);
+  tx.oncomplete = refreshUI;
+}
+
+/* Clear repository */
+function clearRepository(){
+  if(!adminMode){ alert('Admin only'); return; }
+  if(!confirm('Clear all repository data? This cannot be undone.')) return;
+  const tx = db.transaction(STORE,'readwrite'); tx.objectStore(STORE).clear(); tx.oncomplete = refreshUI;
+}
+
+/* Export backup - JSON array of records (data URLs included) */
+async function exportBackup(){
+  const items = await getAll();
+  const blob = new Blob([JSON.stringify(items)], { type:'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'erepo-backup.json'; a.click();
+}
+
+/* Import backup */
+function handleImport(e){
+  const f = e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = async () => {
+    try{
+      const arr = JSON.parse(r.result);
+      const tx = db.transaction(STORE,'readwrite'); const os = tx.objectStore(STORE);
+      for(const it of arr) os.add(it);
+      tx.oncomplete = ()=> { alert('Import complete'); refreshUI(); };
+    }catch(err){ alert('Invalid backup file'); console.error(err); }
+  };
+  r.readAsText(f);
+}
+
+/* Utility: dataURL -> text (for text preview) */
+function dataUrlToText(dataUrl){
+  return new Promise((res,rej)=>{
+    try{
+      const comma = dataUrl.indexOf(',');
+      const meta = dataUrl.substring(0, comma);
+      const b64 = dataUrl.substring(comma+1);
+      const bin = atob(b64);
+      // convert to string
+      res(bin);
+    }catch(e){ res('[Unable to decode text]'); }
+  });
+}
+
+/* Get all */
+function getAll(){
+  return new Promise((res, rej)=>{
+    const tx = db.transaction(STORE,'readonly');
+    const req = tx.objectStore(STORE).getAll();
+    req.onsuccess = ()=> res(req.result);
+    req.onerror = e => rej(e.target.error);
+  });
+}
+
+/* Consent modal open/close/print */
+function openConsentModal(){ $('consentModal').style.display='flex'; }
+function closeConsentModal(){ $('consentModal').style.display='none'; }
+function printConsent(){
+  const txt = $('consentText').value;
+  const w = window.open('', '_blank', 'width=800,height=600');
+  w.document.write(`<pre style="font-family:inherit; white-space:pre-wrap;">${escapeHtml(txt)}</pre>`);
+  w.print();
+}
+
+/* Admin modal */
+function adminLogin(){ // open modal
+  $('adminModal').style.display = 'flex';
+  $('adminMsg').textContent = '';
+  $('adminInput').value = '';
+  $('adminInput').focus();
+}
+function closeAdminModal(){ $('adminModal').style.display = 'none'; }
+function adminSubmit(){
+  const pass = $('adminInput').value;
+  if(!adminPass){
+    // set new
+    if(!pass){ $('adminMsg').textContent='Enter a passcode to set as admin.'; return; }
+    localStorage.setItem('plm_admin_pass', pass); adminPass = pass; adminMode = true; $('adminMsg').textContent='Admin passcode set. Admin mode ON.'; $('clearRepoBtn').style.display='inline-block';
+    setTimeout(()=>closeAdminModal(), 800);
+    refreshUI();
+    return;
+  }
+  if(pass === adminPass){
+    adminMode = true; $('adminMsg').textContent = 'Admin mode ON'; $('clearRepoBtn').style.display='inline-block';
+    setTimeout(()=>closeAdminModal(),600);
+    refreshUI();
+  } else {
+    $('adminMsg').textContent = 'Incorrect passcode';
+  }
+}
+
+/* keyboard close modals */
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape'){
+    closeConsentModal(); closeAdminModal();
+  }
+});
+
+/* simple escape helper */
+function escapeHtml(s){ if(!s) return ''; return s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* small helpers (expose $ globally) */
+window.$ = $;
+
+/* allow immediate UI interactions (e.g., attach import button handler) */
+$('importFile').addEventListener('change', handleImport);
+
+function toggleExpand(id){
+  const card = document.getElementById(id);
+  card.classList.toggle('expanded');
+  const btn = card.querySelector('.expand-btn');
+  btn.textContent = card.classList.contains('expanded') ? '❐' : '◻';
+}
+ // Loader function
+  function startLoading(targetPage) {
+    const loader = document.getElementById("loader");
+    loader.style.display = "flex";
+    setTimeout(() => {
+      window.location.href = targetPage;
+    }, 3000);
+  }
+
+  // Apply loader to all nav links
+  document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", function(e) {
+      e.preventDefault();
+      const target = this.getAttribute("href");
+      startLoading(target);
+    });
+  });
+
+</script>
+
+
+</body></html>
+

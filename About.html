@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>About — Off the Shelf</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --gold: #F2C94C;
+    --maroon: #8A0808;
+    --green: #14532D;
+    --bg: #fbfbfb;
+    --card: #ffffff;
+    --muted: #59606a;
+    --maxw: 1200px;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: #0f1724;
+    line-height: 1.6;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    background: linear-gradient(90deg, var(--green) 40%, #F2C94C 100%);
+    color: white;
+    padding: 18px 24px;
+    box-shadow: 0 5px 18px rgba(10, 10, 10, 0.15);
+  }
+  .site-header .inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .brand img {
+    height: 56px;
+    width: 56px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 6px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--gold);
+  }
+  .brand p {
+    margin: 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  nav {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  nav a:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* ===== VIDEO SECTION ===== */
+  .video-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+  }
+
+  .video-container video {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    color: white;
+    text-align: justify;
+    max-width: var(--maxw);
+    padding: 0 20px;
+    pointer-events: none;
+    user-select: none;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .overlay-text img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+    
+  }
+  .overlay-text h2 {
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .overlay-text p {
+    color: #f0e68c;
+    font-size: 16px;
+    max-width: 800px;
+    margin: 0;
+  }
+
+  /* ===== LAYOUT ===== */
+  .about-layout {
+    max-width: var(--maxw);
+    margin: 24px auto 80px;
+    padding: 0 12px;
+    display: grid;
+    text-align: justify;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+  }
+  .left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 20px rgba(10, 10, 10, 0.04);
+    border-top: 6px solid var(--green);
+    position: relative;
+  }
+  .card h3 {
+    margin-top: 0;
+    color: var(--green);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card p {
+    margin: 6px 0;
+    color: #0f1724;
+  }
+
+  .toggle-btn {
+    background: var(--gold);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 2px 8px;
+    font-weight: bold;
+    color: black;
+    font-size: 14px;
+   
+  }
+  .toggle-btn:hover {
+    background: #e6b800;
+  }
+
+  .team-aside {
+    border-top: 6px solid var(--green);
+    background: #ffffff;
+  }
+
+  /* Grid hidden by default */
+  .team-grid {
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 14px;
+  }
+  /* Show grid when expanded */
+  .team-aside.expanded .team-grid {
+    display: grid;
+  }
+
+  .member {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  }
+  .member img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gold);
+  }
+  .member h4 {
+    margin: 10px 0 4px;
+    color: var(--green);
+  }
+  .member p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 768px) {
+    .about-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ===== FOOTER ===== */
+  .site-footer {
+    background: var(--green);
+    margin: 0;
+    padding: 18px 24px;
+    box-shadow: 0 6px 20px rgba(10, 10, 10, 0.04);
+    border-top: 6px solid var(--gold);
+    color: white;
+  }
+  .site-footer .inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .site-footer .brandline {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .site-footer img {
+    height: 40px;
+    width: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  /* ===== LOADER ===== */
+  #loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("ls-bg.jpg") no-repeat center center/cover;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+  #loader::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 83, 45, 0.40); 
+    z-index: -1;
+  }
+  .loader-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .loader-container img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+  .ring {
+    position: absolute;
+    border: 1.5px solid green;
+    border-radius: 50%;
+    border-top-color: transparent;
+    border-left-color: transparent;
+    animation: spin 0s linear infinite;
+  }
+  .ring:nth-child(2) {
+    width: 115px;
+    height: 115px;
+    border-color: gold;
+    border-top-color: transparent;
+    border-left-color: transparent;
+    animation-duration: 2s;
+  }
+  .ring:nth-child(3) {
+    width: 100px;
+    height: 100px;
+    animation-duration: 3s;
+  }
+  .ring:nth-child(4) {
+      width: 130px;
+      height: 130px;
+      animation-duration: 4s;
+    }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <div class="brand">
+      <img src="cnlogo.png" alt="PLM CN Logo"/>
+      <div>
+        <h1>Off the Shelf — About</h1>
+        <p>Pamantasan ng Lungsod ng Maynila, College of Nursing</p>
+      </div>
+    </div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="preview.html">Repository</a>
+      <a href="resources.html">Resources</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="video-container">
+  <video autoplay loop muted playsinline>
+    <source src="video display.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+  <section class="overlay-text">
+    <img src="logo-1.png" alt="Logo"/>
+    <div>
+      <h2>About Off the Shelf</h2>
+      <p>
+        Off the Shelf is a digital repository of first-year nursing students in Pamantasan ng Lungsod ng Maynila. I serves as a collection of demonstration videos, lecture lessons and case studies covering subjects in first-year nursing curriculum.
+      </p>
+    </div>
+  </section>
+</section>
+
+<main class="about-layout">
+  <div class="left-column">
+    <section class="card">
+      <h3>Mission</h3>
+      <div class="card-content">
+        <p>
+          To provide first-year nursing students easily accessible comprehensive, and well-structured learning materials that help them establish an excellent foundation for their nursing education by serving as a guide for lesson study, return demonstration preparation, and case study evaluation.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Vision</h3>
+      <div class="card-content">
+        <p>
+          To be a reliable and innovative center  that helps nursing students succeed academically, develop clinical competence and build confidence as they build careers as knowledgeable and compassionate healthcare professionals.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <aside class="card team-aside">
+    <h3>
+      Meet the Team
+      <button class="toggle-btn">─</button>
+    </h3>
+    <div class="card-content">
+      <p>
+        We are a group of dedicated nursing students who collaborated to create this Repository Website as part of our Nursing Informatics research project. Our shared goal is to make nursing resources more accessible, well-organized, and user-friendly for both students and professionals. By working together, we combined our skills, knowledge, and creativity to design a platform that supports learning, encourages collaboration, and promotes excellence in nursing education.
+      </p>
+      <div class="team-grid">
+        <div class="member">
+          <img src="cnlogo.png" alt="Edwin Espinas" />
+          <h4>Edwin Joseph C. Espinas</h4>
+          <p>Project Lead & Developer</p>
+        </div>
+        <div class="member">
+          <img src="cnlogo.png" alt="Kurt Sevilla" />
+          <h4>Kurt Sevilla</h4>
+          <p>Assistant Developer</p>
+        </div>
+        <div class="member">
+          <img src="cnlogo.png" alt="Maria Sojuaco" />
+          <h4>Maria B. Sojuaco</h4>
+          <p>Assistant Developer</p>
+        </div>
+        <div class="member">
+          <img src="cnlogo.png" alt="Jehan Gaborni" />
+          <h4>Jehan Gaborni</h4>
+          <p>UI/UX & Frontend</p>
+        </div>
+        <div class="member">
+          <img src="cnlogo.png" alt="Jeremia Magat" />
+          <h4>Jeremia Magat</h4>
+          <p>Backend & Database</p>
+        </div>
+        <div class="member">
+          <img src="cnlogo.png" alt="Carylle Quinquito" />
+          <h4>Carylle Quinquito</h4>
+          <p>Documentation Officer</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="brandline">
+      <img src="cnlogo.png" alt="PLM CN Logo" />
+      <div>
+        <div style="font-weight:700; color:var(--gold)">Pamantasan ng Lungsod ng Maynila</div>
+        <div class="muted small">College of Nursing — Off the Shelf Project</div>
+      </div>
+    </div>
+    <div class="muted small">Prototype version — created by PLM Nursing Developers</div>
+  </div>
+</footer>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-container">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <img src="cnlogo.png" alt="Loading" />
+  </div>
+</div>
+
+<script>
+  // Toggle the team grid only
+  document.querySelectorAll(".toggle-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".team-aside");
+      card.classList.toggle("expanded");
+      btn.textContent = card.classList.contains("expanded") ?  "═" : "─";
+    });
+  });
+
+  // Loader function
+  function startLoading(targetPage) {
+    const loader = document.getElementById("loader");
+    loader.style.display = "flex";
+    setTimeout(() => {
+      window.location.href = targetPage;
+    }, 3000);
+  }
+
+  // Apply loader to all nav links
+  document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", function(e) {
+      e.preventDefault();
+      const target = this.getAttribute("href");
+      startLoading(target);
+    });
+  });
+</script>
+</body>
+</html>
+
+
